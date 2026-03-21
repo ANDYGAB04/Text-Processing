@@ -7,7 +7,7 @@ import java.util.List;
 public class TextProcessor {
 
 
-    public List<String> Process(String filename) {
+    public List<String> process(String filename) {
         List<String> rawLines = readFile(filename);
         return preprocess(rawLines);
     }

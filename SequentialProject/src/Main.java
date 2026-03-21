@@ -11,6 +11,6 @@ public class Main {
 
         String filename = args[0];
         TextProcessor tp = new TextProcessor();
-        tp.Process(filename);
+        tp.process(filename);
     }
 }
