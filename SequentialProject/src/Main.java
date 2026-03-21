@@ -10,6 +10,7 @@ public class Main {
 
         String filename = args[0];
 
+        long start = System.currentTimeMillis();
         TextProcessor tp = new TextProcessor();
         List<String> words = tp.process(filename);
 
@@ -21,22 +22,23 @@ public class Main {
 
         List<Map.Entry<String, Double>> topN = null;
 
-        if (Checkpoint.exists("checkpoint_round2.txt")) {
+        if (Checkpoint.exists("SequentialProject/CheckPointRound/checkpoint_round2.txt")) {
             System.out.println("Resuming from checkpoint round 2...");
-            Map<String, Double> idf = Checkpoint.loadMapDouble("checkpoint_round2.txt");
+            Map<String, Double> idf = Checkpoint.loadMapDouble("SequentialProject/CheckPointRound/checkpoint_round2.txt");
             Map<String, Double> tfidf = engine.mapTFIDF(maps, idf);
-            Checkpoint.saveMapDouble(tfidf, "checkpoint_round3.txt");
+            Checkpoint.saveMapDouble(tfidf, "SequentialProject/CheckPointRound/checkpoint_round3.txt");
             topN = engine.topN(tfidf, 10);
         } else {
             Map<String, Double> idf = engine.reduceIDF(maps, chunks.size());
-            Checkpoint.saveMapDouble(idf, "checkpoint_round2.txt");
+            Checkpoint.saveMapDouble(idf, "SequentialProject/CheckPointRound/checkpoint_round2.txt");
             Map<String, Double> tfidf = engine.mapTFIDF(maps, idf);
-            Checkpoint.saveMapDouble(tfidf, "checkpoint_round3.txt");
+            Checkpoint.saveMapDouble(tfidf, "SequentialProject/CheckPointRound/checkpoint_round3.txt");
             topN = engine.topN(tfidf, 10);
         }
-
+        long end = System.currentTimeMillis();
         for (Map.Entry<String, Double> entry : topN) {
             System.out.println(entry.getKey() + " → " + entry.getValue());
         }
+        System.out.println("Time: " + (end - start) + " ms");
     }
 }
