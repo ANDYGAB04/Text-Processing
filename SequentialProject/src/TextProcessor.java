@@ -28,7 +28,7 @@ public class TextProcessor {
        List<String> aux = new ArrayList<>();
            for (String line : lines) {
                line = line.toLowerCase();
-               line = line.replaceAll("[^a-zA-Z\\s]", "");
+               line =line.replaceAll("[^a-zA-ZÀ-ž\\s]", "");
                for (String word : line.split("\\s+"))
                {
                    if (!word.isEmpty()) {
