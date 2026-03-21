@@ -1,14 +1,16 @@
-import mpi.*;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        MPI.Init(args);
+        if (args.length == 0) {
+            System.err.println("Usage: java Main <filename>");
+            System.exit(1);
+        }
 
-        int rank = MPI.COMM_WORLD.Rank();
-        int size = MPI.COMM_WORLD.Size();
-
-        System.out.println("Salut din procesul " + rank + " din " + size);
-
-        MPI.Finalize();
+        String filename = args[0];
+        TextProcessor tp = new TextProcessor();
+        tp.Process(filename);
     }
 }
