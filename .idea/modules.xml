@@ -5,6 +5,7 @@
       <module fileurl="file://$PROJECT_DIR$/ParalelProject/ParalelProject.iml" filepath="$PROJECT_DIR$/ParalelProject/ParalelProject.iml" />
       <module fileurl="file://$PROJECT_DIR$/SequentialProject/SequentialProject.iml" filepath="$PROJECT_DIR$/SequentialProject/SequentialProject.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/Text-Processing.iml" filepath="$PROJECT_DIR$/.idea/Text-Processing.iml" />
+      <module fileurl="file://$PROJECT_DIR$/ThreadProject/ThreadProject.iml" filepath="$PROJECT_DIR$/ThreadProject/ThreadProject.iml" />
     </modules>
   </component>
 </project>
